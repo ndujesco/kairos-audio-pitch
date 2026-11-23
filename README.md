@@ -47,3 +47,5 @@ See the [VS Code publishing instructions](https://code.visualstudio.com/docs/sou
 After edits run `npm run audio:sync` and `node scripts/sync-audio-pitch.mjs --check` in `../website/`, then commit both repositories. The website manifest verifies every page and recording during a Vercel build without needing the separate audio repo. Production builders and QA evidence: `../production/2026-11-23 Ugo audio rehearsal/`.
 
 Desktop Chrome QA covers all tracks, actual playback, chapter boundaries, full-pitch/demo-free modes, native looping, speed/seek/reload, rapid source changes, offline reload/seek/playback and six responsive viewports. A physical Mac Safari/iPhone locked-screen listening check has not been performed.
+
+The play/pause button swaps the actual SVG `hidden` attributes. Browser QA checks the rendered icon, as well as native audio state and the button label, through playback, pause, completion and offline use.
