@@ -33,3 +33,17 @@ Git retains earlier committed recordings in the repository history. The page nee
 3. Use the name **kairos-audio-pitch** and choose **private**.
 
 See the [VS Code publishing instructions](https://code.visualstudio.com/docs/sourcecontrol/repos-remotes#publish-to-github). A private repository restricts access to the stored files. Publishing the repository does not itself host a website; a hosted website's access settings are separate. See [GitHub repository visibility](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories#about-repository-visibility) and [GitHub Pages visibility](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site).
+
+## Ugo’s section rehearsal player
+
+**https://kairos-community.vercel.app/ugo-audio.html** is the new ten-section player. Its canonical sources are `ugo-audio.html`, `ugo-audio-sw.js`, and `ugo-audio/`. The original player and MP3 are preserved.
+
+- Play all ten sections (6:02.965), all nine spoken slide sections without the demo (2:45.226), or the demo alone (3:17.739).
+- Choose any section to play it on its own. Repeat uses native audio looping: it repeats the selected section, or the entire continuous session when a full-pitch mode is selected. With repeat off, a single section stops at its end.
+- Previous/next section, 10-second skips, touch/keyboard seeking, speed, restart, and current-audio download. Speed, repeat, session and position are saved in this browser; reopening restores a paused session.
+- The all/without-demo modes are continuous recordings with exact sample-based chapter cues. They do not depend on background JavaScript to advance tracks. The demo is an unchanged AAC extraction from the local Faith & Tech finale movie. The nine supplied M4A voice recordings are copied byte for byte. No trimming, noise processing or pace change.
+- **Save for offline** downloads about 15.3 MB into this browser. Its service worker controls only `/ugo-audio.html` and supports audio byte ranges for offline seeking. Browser storage can be cleared or evicted. Native fallback playback is available with JavaScript disabled. Opening the local HTML also plays the relative audio files offline; the browser-save button requires HTTP/HTTPS.
+
+After edits run `npm run audio:sync` and `node scripts/sync-audio-pitch.mjs --check` in `../website/`, then commit both repositories. The website manifest verifies every page and recording during a Vercel build without needing the separate audio repo. Production builders and QA evidence: `../production/2026-11-23 Ugo audio rehearsal/`.
+
+Desktop Chrome QA covers all tracks, actual playback, chapter boundaries, full-pitch/demo-free modes, native looping, speed/seek/reload, rapid source changes, offline reload/seek/playback and six responsive viewports. A physical Mac Safari/iPhone locked-screen listening check has not been performed.
