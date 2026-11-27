@@ -1,5 +1,13 @@
 # Kairos audio pitch
 
+## Faith & Tech demo audio
+
+**https://kairos-community.vercel.app/faith-demo-audio.html** is a separate ten-step demo player, linked from the finale room. Play the continuous 2:39.1 recording or choose AI interview, budget, NIN/face check, verification, Okefe’s donation, Abigail’s donation/fee, live updates, wallet, fee payment or donor receipt. Each section can repeat on its own using native looping. Downloads, speed, seeking, lock-screen controls and optional offline saving follow the existing rehearsal player.
+
+The voice is extracted from the exact APWEN finale recording. Its decoded audio also matches the movie embedded in the supplied organiser-template presentation. A separate rehearsal copy receives gentle speech filtering, compression and whole-recording loudness adjustment; words, pace and timeline stay the same. The encoded full track measures -16.06 LUFS and -1.88 dBTP, with no clipping. Section levels match the continuous track. This improves the file for phone playback; the actual phone/microphone/room still needs a sound check.
+
+Canonical files: `faith-demo-audio.html`, `faith-demo-audio-sw.js` and `faith-demo-audio/`. Offline storage is about 5.2 MB; the worker controls only this page. The original player, Ugo player and all their recordings remain unchanged. The browser funding script has changed, but no new spoken funding recording was supplied or synthesized. Builders, preservation checks and browser evidence: `../production/2026-11-27 Faith demo audio/`. Run the existing website audio sync and commit both repositories after edits.
+
 A simple audio player with repeat enabled by default, a speed selector and a restart button. No build or installation is needed.
 
 The player has a full-width timeline with a large drag handle, elapsed and total time, a prominent play/pause button, and 10-second back/forward buttons. On small screens the timeline has a 60px touch area and a 36px handle. Drag or tap it to move to a particular time; keyboard arrow keys also adjust playback position. The browser's native player remains available when JavaScript is disabled.
